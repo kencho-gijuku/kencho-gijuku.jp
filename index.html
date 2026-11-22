@@ -136,6 +136,11 @@
   .note{font-size:.9rem;color:var(--ink-2)}
   .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--haiiro)}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .kogi{display:block;text-decoration:none;color:inherit;margin-top:18px;padding:22px;background:var(--seiji-usu);border-radius:var(--r)}
+  .kogi .go{display:inline-block;font-size:.85rem;font-weight:700;color:#fff;background:var(--seiji);padding:3px 13px;border-radius:999px;letter-spacing:.06em}
+  .kogi b{display:block;font-size:1.32rem;font-weight:900;line-height:1.5;margin:12px 0 8px}
+  .kogi .btn::after{content:"→"}
+  .kogi .lead{display:block;font-size:.98rem;line-height:1.8;margin-bottom:18px}
   .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .links a{text-decoration:none;font-weight:700;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:.95rem}
 
@@ -303,13 +308,28 @@
     </div>
   </section>
 
+  <!-- ===== 読む（今月の講義。CONFIG.lectureUrl を入れると出る） ===== -->
+  <section class="band" id="yomu" hidden>
+    <div class="wrap">
+      <span class="mado">塾長の話</span>
+      <h2>塾長の答えを読む</h2>
+      <a class="kogi" id="link-lecture" href="#" target="_blank" rel="noopener">
+        <span class="go" id="lecture-no"></span>
+        <b id="lecture-title"></b>
+        <span class="lead">先に、塾長が自分の答えを書きました。二つあります。しかもその二つは、お互いにぶつかっています。</span>
+        <span class="btn koi">noteで読む（8分ほど）</span>
+      </a>
+      <p class="note" style="margin-top:14px">日々の問いは <a id="link-x2" href="#" target="_blank" rel="noopener">X</a> に出します。</p>
+    </div>
+  </section>
+
   <!-- ===== 聴く・読む（第1号の動画IDが入るまで隠す） ===== -->
   <section class="band" id="kiku" hidden>
     <div class="wrap">
       <span class="mado">放送</span>
       <h2>10分で聴ける</h2>
       <div class="video"><iframe id="yt" src="" title="兼聴義塾 放送" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <p class="note" style="margin-top:12px">月のはじめに、塾長が自分の名前で考えを話します。月末に、地図を歩きます。</p>
+      <p class="note" style="margin-top:12px">月のはじめに、塾長が自分の声で考えを話します。月末に、地図を歩きます。</p>
       <div class="links">
         <a id="link-note" href="#" target="_blank" rel="noopener">note（本文と地図）</a>
         <a id="link-x" href="#" target="_blank" rel="noopener">X（日々の問い）</a>
@@ -432,6 +452,9 @@ const CONFIG = {
   formUrl:  "https://docs.google.com/forms/d/e/1FAIpQLSd9M7u1vn9ecj4qgBPOrcUMjMZn2l5kMrVcK6_EZmDY8CjWeQ/viewform",     // 今月の「一言」フォームの viewform URL（…/viewform）
   entryId:  "139102450",     // 設問1（問い）の entry.XXXXXXXXX の数字
   videoId:  "VIDEO_ID",     // 最新回の YouTube 動画ID（入れると「10分で聴ける」が出る）
+  lectureUrl:   "https://note.com/kencho_gijuku/n/n49fcec0c18bb",   // 今月の講義（note）のURL（入れると「読む」が出る。空にすると隠れる）
+  lectureNo:    "第1号",
+  lectureTitle: "10年後、いちばん怖いのは何ですか",
   noteUrl:  "https://note.com/kencho_gijuku",
   xUrl:     "https://x.com/kencho_gijuku",
   ytUrl:    "https://www.youtube.com/@kencho_gijuku",
@@ -465,6 +488,13 @@ if (CONFIG.showMap) {
 if (CONFIG.videoId && CONFIG.videoId !== "VIDEO_ID") {
   document.getElementById("yt").src = "https://www.youtube-nocookie.com/embed/" + CONFIG.videoId;
   document.getElementById("kiku").hidden = false;
+}
+if (CONFIG.lectureUrl) {
+  document.getElementById("lecture-title").textContent = CONFIG.lectureTitle;
+  document.getElementById("lecture-no").textContent = CONFIG.lectureNo;
+  document.getElementById("link-lecture").href = CONFIG.lectureUrl;
+  document.getElementById("link-x2").href = CONFIG.xUrl;
+  document.getElementById("yomu").hidden = false;
 }
 if (CONFIG.showShuisho) document.getElementById("d-shuisho").hidden = false;
 if (CONFIG.showKensho)  document.getElementById("d-kensho").hidden = false;
