@@ -270,9 +270,9 @@
   <!-- ===== 今月の問い ＋ 一言（ここだけ濃い地） ===== -->
   <section class="band ai" id="toi">
     <div class="wrap">
-      <span class="mado">今月の問い（第1号）</span>
-      <h1 id="toi-text">10年後、いちばん怖いのは何ですか</h1>
-      <p class="hint">あなたの一言を聞かせてください。一行でかまいません。名前はいりません。</p>
+      <span class="mado">今月の問い（第2号）</span>
+      <h1 id="toi-text">会社が人を育てなくなったら、困るのは誰ですか</h1>
+      <p class="hint">あなたの一言を聞かせてください。一語でも、一行でもかまいません。名前はいりません。</p>
       <form id="hitokoto" onsubmit="return sendHitokoto(event)">
         <textarea id="hitokoto-text" placeholder="ここに一言"></textarea>
         <button class="btn oshi" type="submit">次へ進む</button>
@@ -316,7 +316,7 @@
       <a class="kogi" id="link-lecture" href="#" target="_blank" rel="noopener">
         <span class="go" id="lecture-no"></span>
         <b id="lecture-title"></b>
-        <span class="lead">先に、塾長が自分の答えを書きました。二つあります。しかもその二つは、お互いにぶつかっています。</span>
+        <span class="lead">辞めさせる会社は少ない。でも、採らない会社が増えている。そのとき困るのは誰か。塾長が自分の考えを書きました。</span>
         <span class="btn koi">noteで読む（8分ほど）</span>
       </a>
       <p class="note" style="margin-top:14px">日々の問いは <a id="link-x2" href="#" target="_blank" rel="noopener">X</a> に出します。</p>
@@ -449,12 +449,12 @@
 <script>
 /* ===== 月替わりで差し替える箇所はここだけ ===== */
 const CONFIG = {
-  formUrl:  "https://docs.google.com/forms/d/e/1FAIpQLSd9M7u1vn9ecj4qgBPOrcUMjMZn2l5kMrVcK6_EZmDY8CjWeQ/viewform",     // 今月の「一言」フォームの viewform URL（…/viewform）
+  formUrl:  "https://docs.google.com/forms/d/e/1FAIpQLSfUsjha8ICIxJ2i6XJBw3EnQYP6lNq0twpUUv_fN_Mcq_mt0A/viewform",     // 今月の「一言」フォームの viewform URL（…/viewform）
   entryId:  "139102450",     // 設問1（問い）の entry.XXXXXXXXX の数字
   videoId:  "VIDEO_ID",     // 最新回の YouTube 動画ID（入れると「10分で聴ける」が出る）
-  lectureUrl:   "https://note.com/kencho_gijuku/n/n49fcec0c18bb",   // 今月の講義（note）のURL（入れると「読む」が出る。空にすると隠れる）
-  lectureNo:    "第1号",
-  lectureTitle: "10年後、いちばん怖いのは何ですか",
+  lectureUrl:   "https://note.com/kencho_gijuku/n/ncb7bb56e7669",   // 今月の講義（note）のURL（入れると「読む」が出る。空にすると隠れる）
+  lectureNo:    "第2号",
+  lectureTitle: "会社が人を育てなくなったら、困るのは誰ですか",
   noteUrl:  "https://note.com/kencho_gijuku",
   xUrl:     "https://x.com/kencho_gijuku",
   ytUrl:    "https://www.youtube.com/@kencho_gijuku",
