@@ -103,6 +103,16 @@
     background:#fff;border:2px solid transparent;border-radius:var(--r);resize:vertical;outline:none}
   textarea:focus{border-color:var(--seiji)}
   .band.ai .btn{margin-top:16px}
+  .erabu{display:grid;gap:12px;margin:0}
+  .sentaku{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;font:inherit;font-size:1.15rem;font-weight:700;
+    color:var(--ink);background:#fff;border:3px solid transparent;border-radius:var(--r);cursor:pointer}
+  .sentaku .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--haiiro);color:var(--ink);font-weight:900;
+    display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .sentaku[aria-checked="true"]{border-color:#7fd0c5;background:var(--seiji-usu)}
+  .sentaku[aria-checked="true"] .n{background:var(--seiji);color:#fff}
+  .sentaku:disabled{opacity:.6;cursor:default}
+  #ato textarea{min-height:84px;margin-top:16px}
+  .uketa{margin:18px 0 0;padding:20px 22px;background:rgba(255,255,255,.12);border-radius:var(--r);font-size:1.12rem;font-weight:700;line-height:1.8}
   /* いちばん押してほしいボタン：青磁の地、大きな字、矢印 */
   .btn.oshi{color:#fff;background:#46a297;font-size:1.25rem;font-weight:900;padding:21px 18px;letter-spacing:.1em;
     display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s, transform .15s}
@@ -270,14 +280,23 @@
   <!-- ===== 今月の問い ＋ 一言（ここだけ濃い地） ===== -->
   <section class="band ai" id="toi">
     <div class="wrap">
-      <span class="mado">今月の問い（第2号）</span>
-      <h1 id="toi-text">会社が人を育てなくなったら、困るのは誰ですか</h1>
-      <p class="hint">あなたの一言を聞かせてください。一語でも、一行でもかまいません。名前はいりません。</p>
+      <span class="mado">今月の問い（第3号）</span>
+      <h1 id="toi-text">機械に戦わせるとき、止めるのは誰ですか</h1>
+      <p class="hint">一つ選んで、「送る」を押すだけです。名前はいりません。</p>
       <form id="hitokoto" onsubmit="return sendHitokoto(event)">
-        <textarea id="hitokoto-text" placeholder="ここに一言"></textarea>
-        <button class="btn oshi" type="submit">次へ進む</button>
+        <div class="erabu" role="radiogroup" aria-labelledby="toi-text">
+          <button type="button" class="sentaku" role="radio" aria-checked="false" data-v="政治家"><span class="n">1</span>政治家</button>
+          <button type="button" class="sentaku" role="radio" aria-checked="false" data-v="現場の人"><span class="n">2</span>現場の人</button>
+          <button type="button" class="sentaku" role="radio" aria-checked="false" data-v="作った会社"><span class="n">3</span>作った会社</button>
+          <button type="button" class="sentaku" role="radio" aria-checked="false" data-v="誰も止められない"><span class="n">4</span>誰も止められない</button>
+        </div>
+        <div id="ato" hidden>
+          <textarea id="hitokoto-text" placeholder="理由があれば、一言（書かなくても送れます）"></textarea>
+          <button class="btn oshi" type="submit">送る</button>
+        </div>
       </form>
-      <p class="alt">次の画面で年代を選んで、送信します。画面が開かないときは <a id="form-link" href="#" target="_blank" rel="noopener">こちら</a></p>
+      <p class="uketa" id="uketa" hidden>受け取りました。月末に、みんなの答えを一枚にまとめてお返しします。</p>
+      <p class="alt">うまく送れないときは <a id="form-link" href="#" target="_blank" rel="noopener">こちら</a></p>
     </div>
   </section>
 
@@ -316,7 +335,7 @@
       <a class="kogi" id="link-lecture" href="#" target="_blank" rel="noopener">
         <span class="go" id="lecture-no"></span>
         <b id="lecture-title"></b>
-        <span class="lead">辞めさせる会社は少ない。でも、採らない会社が増えている。そのとき困るのは誰か。塾長が自分の考えを書きました。</span>
+        <span class="lead">機械が戦っても、血は消えない。流れる場所が変わるだけ。そのとき、止めるのは誰か。塾長が自分の考えを書きました。</span>
         <span class="btn koi">noteで読む（8分ほど）</span>
       </a>
       <p class="note" style="margin-top:14px">日々の問いは <a id="link-x2" href="#" target="_blank" rel="noopener">X</a> に出します。</p>
@@ -439,7 +458,7 @@
 
 <footer>
   <div class="wrap">
-    地図はAIが整理し、塾長が確認した。使った手順はnoteで公開する。<br>
+    地図はAIが整理し、塾長が確認した。<br>
     © 兼聴義塾
   </div>
 </footer>
@@ -449,12 +468,13 @@
 <script>
 /* ===== 月替わりで差し替える箇所はここだけ ===== */
 const CONFIG = {
-  formUrl:  "https://docs.google.com/forms/d/e/1FAIpQLSfUsjha8ICIxJ2i6XJBw3EnQYP6lNq0twpUUv_fN_Mcq_mt0A/viewform",     // 今月の「一言」フォームの viewform URL（…/viewform）
-  entryId:  "139102450",     // 設問1（問い）の entry.XXXXXXXXX の数字
+  formUrl:  "https://docs.google.com/forms/d/e/1FAIpQLSdOIoBiPgMKYZmNYZNxQ_2iBmaBcDpLuUgMF1LIkf6GZc8UDw/viewform",     // 今月の「一言」フォームの viewform URL（…/viewform）
+  entryId:  "139102450",     // 設問1（選択肢）の entry.XXXXXXXXX の数字
+  entryRiyu: "1886192052",   // 設問2（理由があれば、一言）の entry の数字
   videoId:  "VIDEO_ID",     // 最新回の YouTube 動画ID（入れると「10分で聴ける」が出る）
-  lectureUrl:   "https://note.com/kencho_gijuku/n/ncb7bb56e7669",   // 今月の講義（note）のURL（入れると「読む」が出る。空にすると隠れる）
-  lectureNo:    "第2号",
-  lectureTitle: "会社が人を育てなくなったら、困るのは誰ですか",
+  lectureUrl:   "https://note.com/kencho_gijuku/n/n1427379d7507",   // 今月の講義（note）のURL（入れると「読む」が出る。空にすると隠れる）
+  lectureNo:    "第3号",
+  lectureTitle: "機械に戦わせるとき、止めるのは誰ですか",
   noteUrl:  "https://note.com/kencho_gijuku",
   xUrl:     "https://x.com/kencho_gijuku",
   ytUrl:    "https://www.youtube.com/@kencho_gijuku",
@@ -469,10 +489,30 @@ function formLink(text){
   const q = text ? "?usp=pp_url&entry." + CONFIG.entryId + "=" + encodeURIComponent(text) : "";
   return base + q;
 }
+let eranda = "";
+document.querySelectorAll(".sentaku").forEach(function(b){
+  b.addEventListener("click", function(){
+    eranda = b.dataset.v;
+    document.querySelectorAll(".sentaku").forEach(function(x){ x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+    document.getElementById("ato").hidden = false;
+  });
+});
 function sendHitokoto(e){
   e.preventDefault();
+  if (!eranda) return false;
   const t = document.getElementById("hitokoto-text").value.trim();
-  window.open(formLink(t), "_blank", "noopener");
+  const body = new URLSearchParams();
+  body.append("entry." + CONFIG.entryId, eranda);
+  if (t) body.append("entry." + CONFIG.entryRiyu, t);
+  const url = CONFIG.formUrl.replace(/\?.*$/,"").replace(/viewform$/,"formResponse");
+  const owari = function(){
+    document.querySelectorAll(".sentaku").forEach(function(x){ x.disabled = true; });
+    document.getElementById("ato").hidden = true;
+    document.getElementById("uketa").hidden = false;
+  };
+  fetch(url, {method:"POST", mode:"no-cors", body: body}).then(owari).catch(function(){
+    window.open(formLink(eranda), "_blank", "noopener");
+  });
   return false;
 }
 document.getElementById("form-link").href = formLink("");
